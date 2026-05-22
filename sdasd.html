@@ -1,0 +1,1103 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mis XV Años - Allize</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&family=Lato:wght@300;400;500;600&family=Great+Vibes&display=swap" rel="stylesheet">
+<script src="https://unpkg.com/lucide@latest"></script>
+<style>
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+
+  :root {
+    --pink-light: #fce4f0;
+    --pink-medium: #f9a8d4;
+    --pink-main: #ec4899;
+    --pink-dark: #db2777;
+    --pink-deeper: #9d174d;
+    --gold: #d4a853;
+    --gold-light: #f0dca4;
+    --white: #ffffff;
+    --cream: #fff5f9;
+  }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Lato', sans-serif;
+    background: var(--pink-light);
+    color: #4a1942;
+    overflow-x: hidden;
+  }
+
+  /* ===== FLOATING DECORATIONS ===== */
+  .decorations-container {
+    position: fixed;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: 0;
+    overflow: hidden;
+  }
+
+  .floating-element {
+    position: absolute;
+    animation: floatUp linear infinite;
+    opacity: 0;
+  }
+
+  .floating-element.star {
+    width: 12px; height: 12px;
+    background: var(--gold);
+    clip-path: polygon(50% 0%, 61% 35%, 98% 35%, 68% 57%, 79% 91%, 50% 70%, 21% 91%, 32% 57%, 2% 35%, 39% 35%);
+  }
+
+  .floating-element.heart {
+    width: 14px; height: 14px;
+    background: var(--pink-main);
+    clip-path: polygon(50% 85%, 5% 40%, 5% 20%, 25% 0%, 50% 15%, 75% 0%, 95% 20%, 95% 40%);
+  }
+
+  .floating-element.circle {
+    width: 10px; height: 10px;
+    border-radius: 50%;
+    background: var(--pink-medium);
+    opacity: 0.5;
+  }
+
+  .floating-element.petal {
+    width: 16px; height: 16px;
+    background: var(--pink-medium);
+    border-radius: 50% 0 50% 0;
+    opacity: 0.6;
+  }
+
+  @keyframes floatUp {
+    0% { transform: translateY(110vh) rotate(0deg) scale(0.5); opacity: 0; }
+    10% { opacity: 0.8; }
+    90% { opacity: 0.6; }
+    100% { transform: translateY(-10vh) rotate(360deg) scale(1.2); opacity: 0; }
+  }
+
+  /* ===== SPARKLE EFFECT ===== */
+  .sparkle {
+    position: absolute;
+    width: 6px; height: 6px;
+    background: white;
+    border-radius: 50%;
+    animation: sparkleAnim 2s ease-in-out infinite;
+    box-shadow: 0 0 6px 2px rgba(255,255,255,0.8);
+  }
+
+  @keyframes sparkleAnim {
+    0%, 100% { opacity: 0; transform: scale(0); }
+    50% { opacity: 1; transform: scale(1); }
+  }
+
+  /* ===== HERO SECTION ===== */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    background: linear-gradient(135deg, #fce4f0 0%, #fbcfe8 30%, #f9a8d4 60%, #f472b6 100%);
+    overflow: hidden;
+    z-index: 1;
+  }
+
+  .hero::before {
+    content: '';
+    position: absolute;
+    top: -50%; left: -50%;
+    width: 200%; height: 200%;
+    background: radial-gradient(ellipse at 30% 20%, rgba(255,255,255,0.3) 0%, transparent 50%),
+                radial-gradient(ellipse at 70% 80%, rgba(212,168,83,0.1) 0%, transparent 40%);
+    animation: shimmerBg 8s ease-in-out infinite alternate;
+  }
+
+  @keyframes shimmerBg {
+    0% { transform: translate(0, 0) rotate(0deg); }
+    100% { transform: translate(2%, 1%) rotate(1deg); }
+  }
+
+  .hero-content {
+    position: relative;
+    z-index: 2;
+    padding: 2rem;
+  }
+
+  .hero-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 1rem;
+    letter-spacing: 0.4em;
+    text-transform: uppercase;
+    color: var(--pink-deeper);
+    margin-bottom: 0.5rem;
+    opacity: 0;
+    animation: fadeInDown 1s 0.3s forwards;
+  }
+
+  .hero-name {
+    font-family: 'Great Vibes', cursive;
+    font-size: clamp(4rem, 12vw, 8rem);
+    color: var(--pink-deeper);
+    line-height: 1.1;
+    margin-bottom: 0.5rem;
+    text-shadow: 2px 2px 4px rgba(157,23,77,0.15);
+    opacity: 0;
+    animation: fadeInUp 1.2s 0.6s forwards;
+  }
+
+  .hero-number {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(5rem, 18vw, 10rem);
+    font-weight: 700;
+    color: white;
+    line-height: 1;
+    text-shadow: 3px 3px 6px rgba(157,23,77,0.3), 0 0 40px rgba(244,114,182,0.4);
+    opacity: 0;
+    animation: scaleIn 1s 1s forwards;
+    position: relative;
+  }
+
+  .hero-number::after {
+    content: '';
+    position: absolute;
+    bottom: -10px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60%;
+    height: 3px;
+    background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  }
+
+  .hero-tagline {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-size: 1.2rem;
+    color: var(--pink-deeper);
+    margin-top: 1.5rem;
+    opacity: 0;
+    animation: fadeInUp 1s 1.4s forwards;
+  }
+
+  .hero-date {
+    font-family: 'Lato', sans-serif;
+    font-weight: 600;
+    font-size: 1.1rem;
+    letter-spacing: 0.3em;
+    color: var(--pink-dark);
+    margin-top: 1rem;
+    opacity: 0;
+    animation: fadeInUp 1s 1.6s forwards;
+  }
+
+  @keyframes fadeInDown {
+    from { opacity: 0; transform: translateY(-30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes fadeInUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes scaleIn {
+    from { opacity: 0; transform: scale(0.5); }
+    to { opacity: 1; transform: scale(1); }
+  }
+
+  /* ===== ORNAMENTAL DIVIDERS ===== */
+  .divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 1rem;
+    padding: 2rem 0;
+  }
+
+  .divider-line {
+    width: 80px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, var(--pink-main), transparent);
+  }
+
+  .divider-icon {
+    color: var(--pink-main);
+    font-size: 1.5rem;
+    animation: pulse 2s ease-in-out infinite;
+  }
+
+  @keyframes pulse {
+    0%, 100% { transform: scale(1); opacity: 0.7; }
+    50% { transform: scale(1.2); opacity: 1; }
+  }
+
+  /* ===== DETAILS SECTION ===== */
+  .details-section {
+    position: relative;
+    z-index: 1;
+    background: white;
+    padding: 5rem 1.5rem;
+    text-align: center;
+  }
+
+  .details-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background-image:
+      radial-gradient(circle at 10% 20%, rgba(249,168,212,0.08) 0%, transparent 50%),
+      radial-gradient(circle at 90% 80%, rgba(249,168,212,0.08) 0%, transparent 50%);
+    pointer-events: none;
+  }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 600;
+    color: var(--pink-deeper);
+    margin-bottom: 0.5rem;
+  }
+
+  .section-subtitle {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.5rem;
+    color: var(--pink-main);
+    margin-bottom: 3rem;
+  }
+
+  .details-grid {
+    max-width: 900px;
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .detail-card {
+    background: linear-gradient(135deg, var(--cream), white);
+    border: 1px solid rgba(236,72,153,0.15);
+    border-radius: 20px;
+    padding: 2.5rem 2rem;
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+  }
+
+  .detail-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(236,72,153,0.15);
+  }
+
+  .detail-card::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 4px;
+    background: linear-gradient(90deg, var(--pink-main), var(--gold), var(--pink-main));
+  }
+
+  .detail-icon-wrapper {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-dark));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 20px rgba(236,72,153,0.3);
+  }
+
+  .detail-icon-wrapper i {
+    color: white;
+    width: 30px; height: 30px;
+  }
+
+  .detail-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 0.8rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .detail-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.15rem;
+    font-weight: 500;
+    color: var(--pink-deeper);
+    line-height: 1.5;
+  }
+
+  /* ===== GIFT SECTION ===== */
+  .gift-section {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, #fce4f0, #fbcfe8, #fce4f0);
+    padding: 5rem 1.5rem;
+    text-align: center;
+  }
+
+  .gift-card {
+    max-width: 500px;
+    margin: 0 auto;
+    background: rgba(255,255,255,0.7);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(236,72,153,0.2);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .gift-card::before,
+  .gift-card::after {
+    content: '✿';
+    position: absolute;
+    font-size: 3rem;
+    color: var(--pink-medium);
+    opacity: 0.3;
+  }
+
+  .gift-card::before { top: 10px; left: 15px; }
+  .gift-card::after { bottom: 10px; right: 15px; }
+
+  .gift-icon-wrapper {
+    width: 80px; height: 80px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 25px rgba(212,168,83,0.3);
+    animation: giftBounce 3s ease-in-out infinite;
+  }
+
+  @keyframes giftBounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-8px); }
+  }
+
+  .gift-icon-wrapper i {
+    color: white;
+    width: 36px; height: 36px;
+  }
+
+  .gift-text {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.1rem;
+    color: var(--pink-deeper);
+    line-height: 1.7;
+    font-style: italic;
+  }
+
+  .gift-emoji {
+    font-size: 1.5rem;
+    margin-top: 1rem;
+    display: block;
+  }
+
+  /* ===== RSVP SECTION ===== */
+  .rsvp-section {
+    position: relative;
+    z-index: 1;
+    background: white;
+    padding: 5rem 1.5rem;
+    text-align: center;
+  }
+
+  .rsvp-form {
+    max-width: 500px;
+    margin: 0 auto;
+    background: linear-gradient(135deg, var(--cream), white, var(--cream));
+    border: 1px solid rgba(236,72,153,0.15);
+    border-radius: 24px;
+    padding: 3rem 2.5rem;
+    box-shadow: 0 10px 40px rgba(236,72,153,0.08);
+  }
+
+  .form-group {
+    margin-bottom: 1.5rem;
+    text-align: left;
+  }
+
+  .form-label {
+    display: block;
+    font-family: 'Lato', sans-serif;
+    font-weight: 500;
+    font-size: 0.85rem;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    color: var(--pink-dark);
+    margin-bottom: 0.5rem;
+  }
+
+  .form-input,
+  .form-select {
+    width: 100%;
+    padding: 0.9rem 1.2rem;
+    border: 1.5px solid rgba(236,72,153,0.2);
+    border-radius: 12px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    color: var(--pink-deeper);
+    background: white;
+    outline: none;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+  }
+
+  .form-input:focus,
+  .form-select:focus {
+    border-color: var(--pink-main);
+    box-shadow: 0 0 0 3px rgba(236,72,153,0.1);
+  }
+
+  .form-input::placeholder {
+    color: #d1a3b8;
+  }
+
+  .form-select option {
+    color: var(--pink-deeper);
+  }
+
+  .btn-rsvp {
+    width: 100%;
+    padding: 1rem 2rem;
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-dark));
+    color: white;
+    border: none;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 8px 25px rgba(236,72,153,0.35);
+    position: relative;
+    overflow: hidden;
+  }
+
+  .btn-rsvp:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(236,72,153,0.45);
+  }
+
+  .btn-rsvp:active {
+    transform: translateY(0);
+  }
+
+  .btn-rsvp::after {
+    content: '';
+    position: absolute;
+    top: 50%; left: 50%;
+    width: 0; height: 0;
+    background: rgba(255,255,255,0.2);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+  }
+
+  .btn-rsvp:active::after {
+    width: 300px; height: 300px;
+  }
+
+  /* ===== GUEST COUNTER ===== */
+  .counter-section {
+    position: relative;
+    z-index: 1;
+    background: linear-gradient(135deg, var(--pink-deeper), var(--pink-dark), var(--pink-main));
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+
+  .counter-section::before {
+    content: '';
+    position: absolute;
+    top: 0; left: 0;
+    width: 100%; height: 100%;
+    background: radial-gradient(ellipse at 50% 50%, rgba(255,255,255,0.05) 0%, transparent 70%);
+    pointer-events: none;
+  }
+
+  .counter-label {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 0.9rem;
+    letter-spacing: 0.3em;
+    text-transform: uppercase;
+    color: var(--pink-medium);
+    margin-bottom: 0.5rem;
+  }
+
+  .counter-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 4rem;
+    font-weight: 700;
+    color: white;
+    text-shadow: 0 0 30px rgba(255,255,255,0.2);
+    line-height: 1;
+    margin-bottom: 0.5rem;
+  }
+
+  .counter-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 1.5rem;
+    color: var(--gold-light);
+  }
+
+  /* ===== SUCCESS MESSAGE ===== */
+  .success-message {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    animation: fadeInUp 0.6s forwards;
+  }
+
+  .success-message.show {
+    display: block;
+  }
+
+  .success-check {
+    width: 70px; height: 70px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, #4ade80, #22c55e);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    box-shadow: 0 8px 20px rgba(34,197,94,0.3);
+  }
+
+  .success-check i {
+    color: white;
+    width: 35px; height: 35px;
+  }
+
+  .success-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 1.5rem;
+    color: var(--pink-deeper);
+    margin-bottom: 0.5rem;
+  }
+
+  .success-subtitle {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    color: var(--pink-dark);
+  }
+
+  /* ===== GUEST LIST ===== */
+  .guest-list-section {
+    position: relative;
+    z-index: 1;
+    background: var(--cream);
+    padding: 3rem 1.5rem 5rem;
+    text-align: center;
+  }
+
+  .guest-list {
+    max-width: 500px;
+    margin: 2rem auto 0;
+    list-style: none;
+  }
+
+  .guest-item {
+    background: white;
+    border: 1px solid rgba(236,72,153,0.1);
+    border-radius: 12px;
+    padding: 1rem 1.5rem;
+    margin-bottom: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    animation: slideIn 0.4s ease forwards;
+    opacity: 0;
+  }
+
+  @keyframes slideIn {
+    from { opacity: 0; transform: translateX(-20px); }
+    to { opacity: 1; transform: translateX(0); }
+  }
+
+  .guest-name {
+    font-family: 'Playfair Display', serif;
+    font-weight: 500;
+    color: var(--pink-deeper);
+  }
+
+  .guest-count {
+    font-family: 'Lato', sans-serif;
+    font-size: 0.85rem;
+    color: white;
+    background: linear-gradient(135deg, var(--pink-main), var(--pink-dark));
+    padding: 0.3rem 0.8rem;
+    border-radius: 20px;
+    font-weight: 600;
+  }
+
+  .no-guests {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-style: italic;
+    color: #c4899e;
+    padding: 2rem;
+  }
+
+  /* ===== FOOTER ===== */
+  .footer {
+    position: relative;
+    z-index: 1;
+    background: var(--pink-deeper);
+    padding: 3rem 1.5rem;
+    text-align: center;
+  }
+
+  .footer-text {
+    font-family: 'Great Vibes', cursive;
+    font-size: 2rem;
+    color: var(--pink-medium);
+    margin-bottom: 0.5rem;
+  }
+
+  .footer-sub {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 0.85rem;
+    color: rgba(249,168,212,0.6);
+    letter-spacing: 0.1em;
+  }
+
+  .footer-hearts {
+    margin-top: 1rem;
+    font-size: 1.2rem;
+    color: var(--pink-main);
+    letter-spacing: 0.3em;
+  }
+
+  /* ===== CORNER FLOWERS ===== */
+  .corner-flower {
+    position: absolute;
+    font-size: 2rem;
+    opacity: 0.15;
+    color: var(--pink-main);
+    pointer-events: none;
+  }
+
+  /* ===== SCROLL ANIMATIONS ===== */
+  .reveal {
+    opacity: 0;
+    transform: translateY(40px);
+    transition: all 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+  }
+
+  .reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* ===== COUNTDOWN ===== */
+  .countdown-section {
+    position: relative;
+    z-index: 1;
+    background: white;
+    padding: 4rem 1.5rem;
+    text-align: center;
+  }
+
+  .countdown-grid {
+    display: flex;
+    justify-content: center;
+    gap: 1.5rem;
+    flex-wrap: wrap;
+    max-width: 600px;
+    margin: 2rem auto 0;
+  }
+
+  .countdown-item {
+    background: linear-gradient(135deg, var(--cream), white);
+    border: 1px solid rgba(236,72,153,0.15);
+    border-radius: 16px;
+    padding: 1.5rem 1.2rem;
+    min-width: 100px;
+    flex: 1;
+    max-width: 130px;
+  }
+
+  .countdown-value {
+    font-family: 'Playfair Display', serif;
+    font-size: 2.5rem;
+    font-weight: 700;
+    color: var(--pink-deeper);
+    line-height: 1;
+  }
+
+  .countdown-unit {
+    font-family: 'Lato', sans-serif;
+    font-weight: 300;
+    font-size: 0.75rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--pink-dark);
+    margin-top: 0.5rem;
+  }
+
+  /* ===== TOAST ===== */
+  .toast {
+    position: fixed;
+    bottom: 2rem;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background: linear-gradient(135deg, var(--pink-deeper), var(--pink-dark));
+    color: white;
+    padding: 1rem 2rem;
+    border-radius: 50px;
+    font-family: 'Lato', sans-serif;
+    font-size: 0.95rem;
+    box-shadow: 0 10px 30px rgba(157,23,77,0.4);
+    z-index: 9999;
+    transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1);
+    white-space: nowrap;
+  }
+
+  .toast.show {
+    transform: translateX(-50%) translateY(0);
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 640px) {
+    .details-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+    .countdown-grid { gap: 0.75rem; }
+    .countdown-item { min-width: 70px; padding: 1rem 0.8rem; }
+    .countdown-value { font-size: 2rem; }
+    .rsvp-form, .gift-card { padding: 2rem 1.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<!-- Floating Decorations -->
+<div class="decorations-container" id="decorations"></div>
+
+<!-- ===== HERO ===== -->
+<section class="hero">
+  <div class="hero-content">
+    <p class="hero-subtitle">✦ Mis XV Años ✦</p>
+    <h1 class="hero-name">Allize</h1>
+    <div class="hero-number">15</div>
+    <p class="hero-tagline">"Un sueño hecho realidad, una noche mágica"</p>
+    <p class="hero-date">✦ 2025 ✦</p>
+  </div>
+</section>
+
+<!-- ===== COUNTDOWN ===== -->
+<section class="countdown-section reveal">
+  <h2 class="section-title">La Cuenta Regresiva</h2>
+  <p class="section-subtitle">Falta poco para la celebración</p>
+  <div class="countdown-grid">
+    <div class="countdown-item">
+      <div class="countdown-value" id="days">00</div>
+      <div class="countdown-unit">Días</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-value" id="hours">00</div>
+      <div class="countdown-unit">Horas</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-value" id="minutes">00</div>
+      <div class="countdown-unit">Minutos</div>
+    </div>
+    <div class="countdown-item">
+      <div class="countdown-value" id="seconds">00</div>
+      <div class="countdown-unit">Segundos</div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== DETAILS ===== -->
+<section class="details-section reveal">
+  <h2 class="section-title">Celebración</h2>
+  <p class="section-subtitle">Todos los detalles</p>
+  <div class="details-grid">
+    <div class="detail-card">
+      <div class="detail-icon-wrapper">
+        <i data-lucide="map-pin"></i>
+      </div>
+      <p class="detail-label">Lugar</p>
+      <p class="detail-value">Avenida de las Torres 411<br>Infonavit Playas</p>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon-wrapper">
+        <i data-lucide="clock"></i>
+      </div>
+      <p class="detail-label">Hora</p>
+      <p class="detail-value">8:00 PM<br>¡No llegues tarde!</p>
+    </div>
+    <div class="detail-card">
+      <div class="detail-icon-wrapper">
+        <i data-lucide="music"></i>
+      </div>
+      <p class="detail-label">Música</p>
+      <p class="detail-value">Dj & Música en vivo<br>¡A bailar!</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== GIFT ===== -->
+<section class="gift-section reveal">
+  <h2 class="section-title">Regalo</h2>
+  <p class="section-subtitle">Tu presencia es el mejor regalo</p>
+  <div class="gift-card">
+    <div class="gift-icon-wrapper">
+      <i data-lucide="gift"></i>
+    </div>
+    <p class="gift-text">
+      Tu asistencia es el mayor obsequio, pero si deseas tener un detalle conmigo, agradeceré tu regalo monetario. 💗
+    </p>
+    <span class="gift-emoji">🎀 ✨ 🎀</span>
+  </div>
+</section>
+
+<!-- ===== RSVP ===== -->
+<section class="rsvp-section reveal" id="rsvp">
+  <h2 class="section-title">Confirma tu Asistencia</h2>
+  <p class="section-subtitle">¡Me encantaría que estés ahí!</p>
+
+  <form class="rsvp-form" id="rsvpForm">
+    <div class="form-group">
+      <label class="form-label">Tu Nombre Completo</label>
+      <input type="text" class="form-input" id="guestName" placeholder="Escribe tu nombre..." required>
+    </div>
+    <div class="form-group">
+      <label class="form-label">¿Cuántas personas asistirán?</label>
+      <select class="form-select" id="guestCount" required>
+        <option value="" disabled selected>Selecciona...</option>
+        <option value="1">1 persona</option>
+        <option value="2">2 personas</option>
+        <option value="3">3 personas</option>
+        <option value="4">4 personas</option>
+        <option value="5">5 personas</option>
+        <option value="6">6 personas</option>
+      </select>
+    </div>
+    <button type="submit" class="btn-rsvp">✦ Confirmar Asistencia ✦</button>
+  </form>
+
+  <div class="success-message" id="successMsg">
+    <div class="success-check">
+      <i data-lucide="check"></i>
+    </div>
+    <h3 class="success-title">¡Confirmado!</h3>
+    <p class="success-subtitle">Nos vemos en la fiesta, ¡no faltes! 💕</p>
+  </div>
+</section>
+
+<!-- ===== GUEST LIST ===== -->
+<section class="guest-list-section reveal" id="guestListSection">
+  <h2 class="section-title">Invitados Confirmados</h2>
+  <p class="section-subtitle">Los que ya dijeron ¡Sí!</p>
+  <ul class="guest-list" id="guestList">
+    <li class="no-guests" id="noGuests">Aún no hay confirmaciones. ¡Sé el primero!</li>
+  </ul>
+</section>
+
+<!-- ===== COUNTER ===== -->
+<section class="counter-section">
+  <p class="counter-label">Total de Invitados Confirmados</p>
+  <div class="counter-number" id="totalCounter">0</div>
+  <p class="counter-text">personas que me acompañarán ✦</p>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer class="footer">
+  <p class="footer-text">Allize</p>
+  <p class="footer-sub">Mis XV Años • 2025</p>
+  <div class="footer-hearts">♥ ♥ ♥</div>
+</footer>
+
+<!-- Toast -->
+<div class="toast" id="toast"></div>
+
+<script>
+  // ===== Initialize Lucide Icons =====
+  lucide.createIcons();
+
+  // ===== Floating Decorations =====
+  const decorationsContainer = document.getElementById('decorations');
+  const elements = ['star', 'heart', 'circle', 'petal'];
+
+  function createFloatingElement() {
+    const el = document.createElement('div');
+    el.classList.add('floating-element', elements[Math.floor(Math.random() * elements.length)]);
+    el.style.left = Math.random() * 100 + '%';
+    el.style.animationDuration = (8 + Math.random() * 12) + 's';
+    el.style.animationDelay = Math.random() * 5 + 's';
+    const size = 6 + Math.random() * 14;
+    el.style.width = size + 'px';
+    el.style.height = size + 'px';
+    decorationsContainer.appendChild(el);
+
+    setTimeout(() => el.remove(), 25000);
+  }
+
+  // Create initial batch
+  for (let i = 0; i < 15; i++) {
+    setTimeout(createFloatingElement, i * 600);
+  }
+  setInterval(createFloatingElement, 2000);
+
+  // ===== Countdown Timer =====
+  // Set party date — adjust year/month/day as needed
+  const partyDate = new Date('2025-08-16T20:00:00');
+
+  function updateCountdown() {
+    const now = new Date();
+    let diff = partyDate - now;
+    if (diff < 0) diff = 0;
+
+    const d = Math.floor(diff / (1000 * 60 * 60 * 24));
+    const h = Math.floor((diff / (1000 * 60 * 60)) % 24);
+    const m = Math.floor((diff / (1000 * 60)) % 60);
+    const s = Math.floor((diff / 1000) % 60);
+
+    document.getElementById('days').textContent = String(d).padStart(2, '0');
+    document.getElementById('hours').textContent = String(h).padStart(2, '0');
+    document.getElementById('minutes').textContent = String(m).padStart(2, '0');
+    document.getElementById('seconds').textContent = String(s).padStart(2, '0');
+  }
+
+  updateCountdown();
+  setInterval(updateCountdown, 1000);
+
+  // ===== RSVP Logic =====
+  let guests = JSON.parse(localStorage.getItem('allizeGuests') || '[]');
+
+  function saveGuests() {
+    localStorage.setItem('allizeGuests', JSON.stringify(guests));
+  }
+
+  function getTotalGuests() {
+    return guests.reduce((sum, g) => sum + parseInt(g.count), 0);
+  }
+
+  function renderGuests() {
+    const list = document.getElementById('guestList');
+    const noGuests = document.getElementById('noGuests');
+    const counter = document.getElementById('totalCounter');
+
+    list.innerHTML = '';
+
+    if (guests.length === 0) {
+      const li = document.createElement('li');
+      li.className = 'no-guests';
+      li.id = 'noGuests';
+      li.textContent = 'Aún no hay confirmaciones. ¡Sé el primero!';
+      list.appendChild(li);
+    } else {
+      guests.forEach((g, i) => {
+        const li = document.createElement('li');
+        li.className = 'guest-item';
+        li.style.animationDelay = (i * 0.1) + 's';
+        li.innerHTML = `
+          <span class="guest-name">${g.name}</span>
+          <span class="guest-count">${g.count} ${g.count === '1' ? 'persona' : 'personas'}</span>
+        `;
+        list.appendChild(li);
+      });
+    }
+
+    counter.textContent = getTotalGuests();
+  }
+
+  function showToast(msg) {
+    const toast = document.getElementById('toast');
+    toast.textContent = msg;
+    toast.classList.add('show');
+    setTimeout(() => toast.classList.remove('show'), 3500);
+  }
+
+  document.getElementById('rsvpForm').addEventListener('submit', function(e) {
+    e.preventDefault();
+
+    const nameInput = document.getElementById('guestName');
+    const countInput = document.getElementById('guestCount');
+
+    const name = nameInput.value.trim();
+    const count = countInput.value;
+
+    if (!name || !count) return;
+
+    // Check if already registered
+    const exists = guests.find(g => g.name.toLowerCase() === name.toLowerCase());
+    if (exists) {
+      showToast('¡Ya confirmaste tu asistencia! 💕');
+      return;
+    }
+
+    guests.push({ name, count });
+    saveGuests();
+    renderGuests();
+
+    // Show success
+    this.style.display = 'none';
+    const successMsg = document.getElementById('successMsg');
+    successMsg.classList.add('show');
+
+    // Re-init icons for the check mark
+    lucide.createIcons();
+
+    showToast(`¡${name}, tu asistencia está confirmada! 🎉`);
+
+    // Reset form after a while for new guests
+    setTimeout(() => {
+      this.style.display = 'block';
+      successMsg.classList.remove('show');
+      nameInput.value = '';
+      countInput.value = '';
+    }, 5000);
+  });
+
+  // Initial render
+  renderGuests();
+
+  // ===== Scroll Reveal =====
+  const revealElements = document.querySelectorAll('.reveal');
+
+  function checkReveal() {
+    revealElements.forEach(el => {
+      const top = el.getBoundingClientRect().top;
+      const windowHeight = window.innerHeight;
+      if (top < windowHeight - 80) {
+        el.classList.add('visible');
+      }
+    });
+  }
+
+  window.addEventListener('scroll', checkReveal);
+  window.addEventListener('load', checkReveal);
+
+  // ===== Sparkles on Hero =====
+  const hero = document.querySelector('.hero');
+  function createSparkle() {
+    const sparkle = document.createElement('div');
+    sparkle.className = 'sparkle';
+    sparkle.style.top = Math.random() * 100 + '%';
+    sparkle.style.left = Math.random() * 100 + '%';
+    sparkle.style.animationDuration = (1 + Math.random() * 2) + 's';
+    sparkle.style.animationDelay = Math.random() * 1 + 's';
+    hero.appendChild(sparkle);
+    setTimeout(() => sparkle.remove(), 4000);
+  }
+
+  setInterval(createSparkle, 400);
+</script>
+
+</body>
+</html>
